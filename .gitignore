@@ -1,0 +1,19 @@
+# Godot 4+ cache and generated files
+.godot/
+.import/
+android/
+
+# Temp / cache / Mono
+*.tmp
+*.cache
+*.mono/
+*.mono.sln
+*.mono.csproj
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backup / temporary
+*.bak
+*.swp

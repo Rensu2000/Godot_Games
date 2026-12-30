@@ -1,0 +1,222 @@
+[gd_scene load_steps=4 format=3 uid="uid://c4xk7a8pq2bwe"]
+
+[ext_resource type="Script" path="res://scripts/Game.gd" id="1_game"]
+[ext_resource type="Texture2D" uid="uid://bcrqaxp6sl20w" path="res://assets/background.svg" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://dmf4wiaa8pdyk" path="res://assets/items/heart.png" id="3_heart"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_game")
+
+[node name="Background" type="TextureRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("2_bg")
+expand_mode = 1
+
+[node name="GridCenter" type="CenterContainer" parent="."]
+offset_top = 100.0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="TileGrid" type="GridContainer" parent="GridCenter"]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 3
+
+[node name="SpawnTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="UI" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="PauseButton" type="Button" parent="UI"]
+offset_left = 1150.0
+offset_top = 20.0
+offset_right = 1250.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 20
+text = "PAUSE"
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+offset_left = 30.0
+offset_top = 20.0
+offset_right = 250.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "Score: 0"
+
+[node name="HighScoreLabel" type="Label" parent="UI"]
+offset_left = 480.0
+offset_top = 20.0
+offset_right = 800.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+theme_override_font_sizes/font_size = 28
+text = "High Score: 0"
+
+[node name="HeartsContainer" type="HBoxContainer" parent="UI"]
+offset_left = 900.0
+offset_top = 20.0
+offset_right = 1120.0
+offset_bottom = 60.0
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="Heart1" type="TextureRect" parent="UI/HeartsContainer"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="UI/HeartsContainer"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="UI/HeartsContainer"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart4" type="TextureRect" parent="UI/HeartsContainer"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart5" type="TextureRect" parent="UI/HeartsContainer"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LevelLabel" type="Label" parent="UI"]
+offset_left = 30.0
+offset_top = 70.0
+offset_right = 250.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(0.3, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 32
+text = "Level: 1"
+
+[node name="ProgressLabel" type="Label" parent="UI"]
+offset_left = 480.0
+offset_top = 70.0
+offset_right = 800.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(0.7, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "Progress: 0/10"
+horizontal_alignment = 1
+
+[node name="SpeedIndicator" type="VBoxContainer" parent="UI"]
+visible = false
+offset_left = 900.0
+offset_top = 70.0
+offset_right = 1120.0
+offset_bottom = 110.0
+
+[node name="SpeedLabel" type="Label" parent="UI/SpeedIndicator"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.6, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+text = "Speed"
+horizontal_alignment = 2
+
+[node name="SpeedBar" type="ProgressBar" parent="UI/SpeedIndicator"]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+value = 30.0
+show_percentage = false
+
+[node name="LevelStartPanel" type="Panel" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/LevelStartPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -100.0
+offset_right = 200.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="LevelTitleLabel" type="Label" parent="UI/LevelStartPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "LEVEL 1"
+horizontal_alignment = 1
+
+[node name="LevelDescLabel" type="Label" parent="UI/LevelStartPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Target: 10 Items"
+horizontal_alignment = 1
+
+[node name="StartLevelButton" type="Button" parent="UI/LevelStartPanel/VBoxContainer"]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 28
+text = "START"
+
+[node name="PauseMenuPanel" type="Panel" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/PauseMenuPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -100.0
+offset_right = 150.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="UI/PauseMenuPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="UI/PauseMenuPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Resume"
+
+[node name="MainMenuButton" type="Button" parent="UI/PauseMenuPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Main Menu"

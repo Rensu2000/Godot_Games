@@ -1,0 +1,79 @@
+[gd_scene load_steps=7 format=3 uid="uid://c3mn8k6p4rqjw"]
+
+[ext_resource type="Script" path="res://scenes/levels/chemistry/chem_level_1.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://ba6c5a5u0ph0s" path="res://AssetsGame/Background/5676323.jpg" id="2_bg"]
+[ext_resource type="FontFile" uid="uid://bekofon5qkvpf" path="res://AssetsGame/Icon/Chopsticks.ttf" id="3_font"]
+[ext_resource type="PackedScene" uid="uid://bs7e6kp3n2kmt" path="res://scenes/ui/level_hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" uid="uid://dpmq5n8xw3k6p" path="res://scenes/ui/pause_menu.tscn" id="5_pause"]
+[ext_resource type="PackedScene" uid="uid://c8wmqn5kd7p3a" path="res://scenes/ui/level_complete.tscn" id="6_complete"]
+
+[node name="ChemLevel1" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(0.192, 0.216)
+texture = ExtResource("2_bg")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 300.0
+offset_top = 70.0
+offset_right = 852.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(0.3, 1, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 32
+text = "Match elements with their symbols!"
+horizontal_alignment = 1
+
+[node name="CardsContainer" type="Node2D" parent="."]
+
+[node name="LegendPanel" type="Panel" parent="."]
+offset_left = 850.0
+offset_top = 150.0
+offset_right = 1100.0
+offset_bottom = 300.0
+
+[node name="LegendTitle" type="Label" parent="LegendPanel"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 230.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.2, 0.6, 0.3, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 20
+text = "Legend:"
+horizontal_alignment = 1
+
+[node name="NameLegend" type="Label" parent="LegendPanel"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 230.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.2, 0.7, 0.4, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 16
+text = "■ Green = Element Name"
+
+[node name="SymbolLegend" type="Label" parent="LegendPanel"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 90.0
+offset_right = 230.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0.7, 0.5, 0.2, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 16
+text = "■ Orange = Symbol"
+
+[node name="LevelHUD" parent="." instance=ExtResource("4_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_pause")]
+visible = false
+
+[node name="LevelComplete" parent="." instance=ExtResource("6_complete")]
+visible = false

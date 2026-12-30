@@ -1,0 +1,120 @@
+[gd_scene load_steps=3 format=3 uid="uid://result_page"]
+
+[ext_resource type="Script" path="res://scripts/result_page.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/background.png" id="2_background"]
+
+[node name="ResultPage" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_background")
+expand_mode = 1
+stretch_mode = 6
+
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -260.0
+offset_right = 280.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 52
+text = "🎉 Quiz Complete!"
+horizontal_alignment = 1
+
+[node name="Spacer1" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="ScorePanel" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="ScoreVBox" type="VBoxContainer" parent="VBoxContainer/ScorePanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="FinalScore" type="Label" parent="VBoxContainer/ScorePanel/ScoreVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 42
+text = "Score: 150"
+horizontal_alignment = 1
+
+[node name="Divider" type="HSeparator" parent="VBoxContainer/ScorePanel/ScoreVBox"]
+layout_mode = 2
+
+[node name="CorrectCount" type="Label" parent="VBoxContainer/ScorePanel/ScoreVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 26
+text = "✓ Correct: 8/10"
+horizontal_alignment = 1
+
+[node name="Percentage" type="Label" parent="VBoxContainer/ScorePanel/ScoreVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.4, 1)
+theme_override_font_sizes/font_size = 26
+text = "Accuracy: 80%"
+horizontal_alignment = 1
+
+[node name="GradeLabel" type="Label" parent="VBoxContainer/ScorePanel/ScoreVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+theme_override_font_sizes/font_size = 36
+text = "⭐ Excellent!"
+horizontal_alignment = 1
+
+[node name="Spacer2" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+
+[node name="RetryButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.3, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 26
+text = "🔄 Retry"
+
+[node name="CategoryButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.5, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "📚 New Category"
+
+[node name="MenuButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 26
+text = "🏠 Main Menu"

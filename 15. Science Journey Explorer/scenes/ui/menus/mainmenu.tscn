@@ -1,0 +1,84 @@
+[gd_scene load_steps=8 format=3 uid="uid://2lxol4r4t8m5"]
+
+[ext_resource type="Script" path="res://scenes/ui/menus/mainmenu.gd" id="1_wgsso"]
+[ext_resource type="Texture2D" uid="uid://cr2um1kexmgax" path="res://AssetsGame/Background/3637933.jpg" id="2_3pujl"]
+[ext_resource type="FontFile" uid="uid://bekofon5qkvpf" path="res://AssetsGame/Icon/Chopsticks.ttf" id="2_d2nv2"]
+[ext_resource type="Texture2D" uid="uid://d35dk2ycj4rn0" path="res://AssetsGame/Icon/start-Photoroom.png" id="4_3pujl"]
+[ext_resource type="Texture2D" uid="uid://baga835573lqv" path="res://AssetsGame/Icon/exit-Photoroom.png" id="5_7uvds"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_at6rn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dihg0"]
+
+[node name="mainmenu" type="Node2D"]
+script = ExtResource("1_wgsso")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(576, 323.5)
+scale = Vector2(0.384, 0.3235)
+texture = ExtResource("2_3pujl")
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 182.0
+offset_top = 114.0
+offset_right = 980.0
+offset_bottom = 206.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1.21382, 0.733233, 0.265368, 1)
+theme_override_colors/font_shadow_color = Color(0, 6.56709, 8.32781, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0.228297, 1)
+theme_override_fonts/font = ExtResource("2_d2nv2")
+theme_override_font_sizes/font_size = 82
+text = "Science Journey Explorer"
+horizontal_alignment = 1
+
+[node name="playbutton" type="Button" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 396.0
+offset_top = 211.0
+offset_right = 754.0
+offset_bottom = 360.0
+grow_horizontal = 2
+theme_override_icons/icon = ExtResource("4_3pujl")
+theme_override_styles/normal = SubResource("StyleBoxFlat_at6rn")
+icon = ExtResource("4_3pujl")
+flat = true
+expand_icon = true
+
+[node name="exitbutton" type="Button" parent="."]
+offset_left = 394.0
+offset_top = 373.0
+offset_right = 752.0
+offset_bottom = 522.0
+theme_override_icons/icon = ExtResource("5_7uvds")
+theme_override_styles/normal = SubResource("StyleBoxFlat_dihg0")
+icon = ExtResource("5_7uvds")
+flat = true
+expand_icon = true
+
+[node name="resetbutton" type="Button" parent="."]
+offset_left = 394.0
+offset_top = 535.0
+offset_right = 752.0
+offset_bottom = 622.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8, 0.3, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = ExtResource("2_d2nv2")
+theme_override_constants/outline_size = 4
+flat = true
+text = "Reset Progress"
+
+[connection signal="pressed" from="playbutton" to="." method="_on_playbutton_pressed"]
+[connection signal="pressed" from="resetbutton" to="." method="_on_resetbutton_pressed"]
+[connection signal="pressed" from="exitbutton" to="." method="_on_exitbutton_pressed"]

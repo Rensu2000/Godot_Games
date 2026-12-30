@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://c6yh8n2m1kx4p"]
+
+[ext_resource type="Script" path="res://scripts/Obstacle.gd" id="1_obstacle"]
+[ext_resource type="Texture2D" uid="uid://bm5ee61umvhf4" path="res://sprites/cactus.png" id="2_cactus"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obstacle"]
+size = Vector2(30, 50)
+
+[node name="Obstacle" type="Area2D"]
+collision_layer = 4
+script = ExtResource("1_obstacle")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_cactus")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_obstacle")

@@ -1,0 +1,124 @@
+[gd_scene load_steps=11 format=3 uid="uid://csra6ifah0st0"]
+
+[ext_resource type="Script" path="res://scenes/ui/selectors/biologyselector.gd" id="1_5s718"]
+[ext_resource type="Texture2D" uid="uid://7ucei6kjyw13" path="res://AssetsGame/Background/forest.jpg" id="1_7scqf"]
+[ext_resource type="FontFile" uid="uid://bekofon5qkvpf" path="res://AssetsGame/Icon/Chopsticks.ttf" id="2_hc45i"]
+[ext_resource type="Texture2D" uid="uid://dgv1654h4rsej" path="res://AssetsGame/Icon/1-Photoroom.png" id="3_xsw86"]
+[ext_resource type="Texture2D" uid="uid://b6ineua2d80gl" path="res://AssetsGame/Icon/2.png" id="4_5s718"]
+[ext_resource type="Texture2D" uid="uid://cwavhmhuqb7pn" path="res://AssetsGame/Icon/3.png" id="5_2wgq0"]
+[ext_resource type="Texture2D" uid="uid://dmiq0k3lmpgv5" path="res://AssetsGame/Icon/podlock.png" id="6_xsw86"]
+[ext_resource type="Texture2D" uid="uid://whagsaf7dia6" path="res://AssetsGame/Icon/red arrow.png" id="8_2wgq0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7scqf"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 0.658824, 0.101961, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fdjmk"]
+
+[node name="biologyselector" type="Node2D"]
+script = ExtResource("1_5s718")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(0.96, 1.08)
+texture = ExtResource("1_7scqf")
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 440.0
+offset_top = 138.0
+offset_right = 713.0
+offset_bottom = 247.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7scqf")
+
+[node name="Panel2" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 281.0
+offset_top = 243.0
+offset_right = 867.0
+offset_bottom = 382.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7scqf")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 466.0
+offset_top = 161.0
+offset_right = 705.0
+offset_bottom = 217.0
+theme_override_colors/font_color = Color(0.996078, 0.027451, 0.027451, 1)
+theme_override_fonts/font = ExtResource("2_hc45i")
+theme_override_font_sizes/font_size = 52
+text = "LEVEL SELECT"
+
+[node name="1" type="Button" parent="."]
+offset_left = 290.0
+offset_top = 252.0
+offset_right = 408.0
+offset_bottom = 372.0
+icon = ExtResource("3_xsw86")
+flat = true
+expand_icon = true
+
+[node name="2" type="Button" parent="."]
+offset_left = 509.0
+offset_top = 250.0
+offset_right = 638.0
+offset_bottom = 371.0
+icon = ExtResource("4_5s718")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="3" type="Button" parent="."]
+offset_left = 742.0
+offset_top = 252.0
+offset_right = 854.0
+offset_bottom = 372.0
+icon = ExtResource("5_2wgq0")
+flat = true
+expand_icon = true
+
+[node name="Podlock" type="Sprite2D" parent="."]
+position = Vector2(574, 309)
+scale = Vector2(0.109658, 0.0943926)
+texture = ExtResource("6_xsw86")
+
+[node name="Podlock2" type="Sprite2D" parent="."]
+position = Vector2(798, 311)
+scale = Vector2(0.111667, 0.0943373)
+texture = ExtResource("6_xsw86")
+
+[node name="backarrow" type="Button" parent="."]
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 75.0
+offset_bottom = 62.0
+theme_override_icons/icon = ExtResource("8_2wgq0")
+theme_override_styles/normal = SubResource("StyleBoxFlat_fdjmk")
+icon = ExtResource("8_2wgq0")
+flat = true
+expand_icon = true
+
+[connection signal="pressed" from="1" to="." method="_on_1_pressed"]
+[connection signal="pressed" from="2" to="." method="_on_2_pressed"]
+[connection signal="pressed" from="3" to="." method="_on_3_pressed"]
+[connection signal="pressed" from="backarrow" to="." method="_on_backarrow_pressed"]

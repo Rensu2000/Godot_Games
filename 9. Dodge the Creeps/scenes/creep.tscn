@@ -1,0 +1,52 @@
+[gd_scene load_steps=7 format=3 uid="uid://c7xkmpdjy4r8n"]
+
+[ext_resource type="Script" path="res://scripts/creep.gd" id="1_creep"]
+[ext_resource type="Texture2D" uid="uid://dsf4u3uobo5a6" path="res://assets/sprites/creep_red.png" id="2_red"]
+[ext_resource type="Texture2D" uid="uid://dmnlf3f6nhd0d" path="res://assets/sprites/creep_purple.png" id="3_purple"]
+[ext_resource type="Texture2D" uid="uid://d01i2gqg0sweu" path="res://assets/sprites/creep_green.png" id="4_green"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_creep"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_red")
+}],
+"loop": true,
+"name": &"red",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_purple")
+}],
+"loop": true,
+"name": &"purple",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_green")
+}],
+"loop": true,
+"name": &"green",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_creep"]
+radius = 18.0
+
+[node name="Creep" type="Area2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_creep")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.15, 0.15)
+sprite_frames = SubResource("SpriteFrames_creep")
+animation = &"red"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_creep")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-30, -30, 60, 60)

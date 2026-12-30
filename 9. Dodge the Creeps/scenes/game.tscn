@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://bfx7kmpvn2w8a"]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="PackedScene" uid="uid://bpm7wyv5qy6pn" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://bvs6xqwmhk7j5" path="res://scenes/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="4_pause"]
+[ext_resource type="Texture2D" uid="uid://dht6dt035kdm5" path="res://assets/background.png" id="5_background"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_game")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(360, 270)
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(360.5, 278)
+scale = Vector2(0.31875, 0.33817)
+texture = ExtResource("5_background")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(360, 270)
+
+[node name="CreepSpawner" type="Node2D" parent="."]
+
+[node name="ItemSpawner" type="Node2D" parent="."]
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_pause")]
+
+[node name="CreepSpawnTimer" type="Timer" parent="."]
+wait_time = 1.5
+
+[node name="ItemSpawnTimer" type="Timer" parent="."]
+wait_time = 10.0
+
+[node name="ScoreTimer" type="Timer" parent="."]
+
+[node name="DifficultyTimer" type="Timer" parent="."]
+wait_time = 10.0

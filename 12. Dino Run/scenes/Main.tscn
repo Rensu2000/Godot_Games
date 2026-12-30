@@ -1,0 +1,149 @@
+[gd_scene load_steps=9 format=3 uid="uid://1bh6j8k4m2nx"]
+
+[ext_resource type="Script" path="res://scripts/GameManager.gd" id="1_gamemanager"]
+[ext_resource type="PackedScene" uid="uid://b8xj5k3qp2vmr" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://dlooi7eie3ey" path="res://scenes/Ground.tscn" id="3_ground"]
+[ext_resource type="PackedScene" uid="uid://c6yh8n2m1kx4p" path="res://scenes/Obstacle.tscn" id="4_obstacle"]
+[ext_resource type="Texture2D" uid="uid://cdw8v2bqf2y5d" path="res://sprites/background.png" id="5_background"]
+[ext_resource type="Texture2D" uid="uid://bm5ee61umvhf4" path="res://sprites/cactus.png" id="6_cactus"]
+[ext_resource type="Texture2D" uid="uid://ci61288tjs1jw" path="res://sprites/rock.png" id="7_rock"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 64
+font_color = Color(0.2, 0.2, 0.2, 1)
+outline_size = 4
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_gamemanager")
+obstacle_scene = ExtResource("4_obstacle")
+cactus_texture = ExtResource("6_cactus")
+rock_texture = ExtResource("7_rock")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(1280, 0)
+
+[node name="Background" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+position = Vector2(521, 120)
+scale = Vector2(1.2627, 1.19824)
+texture = ExtResource("5_background")
+
+[node name="Ground" parent="." instance=ExtResource("3_ground")]
+position = Vector2(0, 602)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(150, 500)
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="ScoreTimer" type="Timer" parent="."]
+wait_time = 0.1
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="TitleLabel" type="Label" parent="UI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 120.0
+offset_right = 200.0
+offset_bottom = 200.0
+text = "DINO RUN"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartPrompt" type="Label" parent="UI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 200.0
+offset_right = 150.0
+offset_bottom = 240.0
+theme_override_font_sizes/font_size = 24
+text = "Press SPACE to Start"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 28
+text = "Score: 0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="GameOverUI" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 200.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="UI/GameOverUI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOverUI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="GameOverLabel" type="Label" parent="UI/GameOverUI/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FinalScoreLabel" type="Label" parent="UI/GameOverUI/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Score: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HighScoreLabel" type="Label" parent="UI/GameOverUI/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "High Score: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartPrompt" type="Label" parent="UI/GameOverUI/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Press R to Restart"
+horizontal_alignment = 1
+vertical_alignment = 1

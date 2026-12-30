@@ -1,0 +1,150 @@
+[gd_scene load_steps=8 format=3 uid="uid://c4on8k6p5sqjw"]
+
+[ext_resource type="Script" path="res://scenes/levels/chemistry/chem_level_2.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://ba6c5a5u0ph0s" path="res://AssetsGame/Background/5676323.jpg" id="2_bg"]
+[ext_resource type="FontFile" uid="uid://bekofon5qkvpf" path="res://AssetsGame/Icon/Chopsticks.ttf" id="3_font"]
+[ext_resource type="PackedScene" uid="uid://bs7e6kp3n2kmt" path="res://scenes/ui/level_hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" uid="uid://dpmq5n8xw3k6p" path="res://scenes/ui/pause_menu.tscn" id="5_pause"]
+[ext_resource type="PackedScene" uid="uid://c8wmqn5kd7p3a" path="res://scenes/ui/level_complete.tscn" id="6_complete"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_question"]
+bg_color = Color(0.1, 0.15, 0.2, 0.9)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.3, 0.8, 0.5, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="ChemLevel2" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(0.192, 0.216)
+texture = ExtResource("2_bg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="QuestionPanel" type="Panel" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 80.0
+offset_right = 400.0
+offset_bottom = 200.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_question")
+
+[node name="QuestionLabel" type="Label" parent="CanvasLayer/QuestionPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = -20.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8, 1, 0.9, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 36
+text = "What is the chemical formula for water?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AnswersGrid" type="GridContainer" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -350.0
+offset_top = 230.0
+offset_right = 350.0
+offset_bottom = 430.0
+grow_horizontal = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 15
+columns = 2
+
+[node name="Answer1" type="Button" parent="CanvasLayer/AnswersGrid"]
+custom_minimum_size = Vector2(330, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 32
+text = "CO2"
+
+[node name="Answer2" type="Button" parent="CanvasLayer/AnswersGrid"]
+custom_minimum_size = Vector2(330, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 32
+text = "H2O"
+
+[node name="Answer3" type="Button" parent="CanvasLayer/AnswersGrid"]
+custom_minimum_size = Vector2(330, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 32
+text = "NaCl"
+
+[node name="Answer4" type="Button" parent="CanvasLayer/AnswersGrid"]
+custom_minimum_size = Vector2(330, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 32
+text = "O2"
+
+[node name="ProgressLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 460.0
+offset_right = 150.0
+offset_bottom = 500.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.7, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 26
+text = "Question 1 of 5"
+horizontal_alignment = 1
+
+[node name="FeedbackLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 520.0
+offset_right = 450.0
+offset_bottom = 620.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.3, 1, 0.4, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 26
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="LevelHUD" parent="." instance=ExtResource("4_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_pause")]
+visible = false
+
+[node name="LevelComplete" parent="." instance=ExtResource("6_complete")]
+visible = false
+
+[connection signal="pressed" from="CanvasLayer/AnswersGrid/Answer1" to="." method="_on_answer_1_pressed"]
+[connection signal="pressed" from="CanvasLayer/AnswersGrid/Answer2" to="." method="_on_answer_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/AnswersGrid/Answer3" to="." method="_on_answer_3_pressed"]
+[connection signal="pressed" from="CanvasLayer/AnswersGrid/Answer4" to="." method="_on_answer_4_pressed"]

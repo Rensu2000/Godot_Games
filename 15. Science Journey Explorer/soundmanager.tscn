@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=3 uid="uid://csbi20nvo46kh"]
+
+[ext_resource type="Script" path="res://soundmanager.gd" id="1_script"]
+[ext_resource type="AudioStream" uid="uid://yg5657o4ahoc" path="res://AssetsGame/Music&Sounds/mouse-click-290204.mp3" id="2_om4wx"]
+[ext_resource type="AudioStream" uid="uid://tme3iv8dmihc" path="res://AssetsGame/Music&Sounds/Funny Kids Baby Background Music Song For Videos.mp3" id="3_f4xl6"]
+[ext_resource type="AudioStream" uid="uid://dhor8xw4utltu" path="res://AssetsGame/Music&Sounds/correct-6033.mp3" id="4_correct"]
+[ext_resource type="AudioStream" uid="uid://jue32sbf2hda" path="res://AssetsGame/Music&Sounds/wronganswer-37702.mp3" id="5_wrong"]
+[ext_resource type="AudioStream" uid="uid://0fadxlrw67to" path="res://AssetsGame/Music&Sounds/level-complete-394515.mp3" id="6_complete"]
+
+[node name="SoundManager" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="click" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_om4wx")
+volume_db = 10.0
+
+[node name="soundtrack" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_f4xl6")
+volume_db = -5.0
+
+[node name="correct" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_correct")
+volume_db = 5.0
+
+[node name="wrong" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_wrong")
+volume_db = 5.0
+
+[node name="level_complete" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_complete")
+volume_db = 5.0

@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://bhrk3xf0jgymx"]
+
+[ext_resource type="Texture2D" uid="uid://dwbgmjicnxcq6" path="res://assets/Background.png" id="1_bg"]
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_hn7lk"]
+[ext_resource type="PackedScene" uid="uid://c5vmdqf3aghxp" path="res://scenes/basket.tscn" id="2_a3o8w"]
+[ext_resource type="PackedScene" uid="uid://dvp3ysxuemgw3" path="res://scenes/ui.tscn" id="3_b48ky"]
+[ext_resource type="Script" path="res://scripts/powerups.gd" id="4_dqb7x"]
+[ext_resource type="PackedScene" uid="uid://b2vmwg8qvxhna" path="res://scenes/item.tscn" id="5_item"]
+[ext_resource type="PackedScene" uid="uid://cpausemenu123" path="res://scenes/pause_menu.tscn" id="6_pause"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_hn7lk")
+item_scene = ExtResource("5_item")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(960, 540)
+texture = ExtResource("1_bg")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(960, 540)
+
+[node name="Basket" parent="." instance=ExtResource("2_a3o8w")]
+
+[node name="UI" parent="." instance=ExtResource("3_b48ky")]
+
+[node name="PowerupManager" type="Node" parent="."]
+script = ExtResource("4_dqb7x")
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 1.5
+autostart = true
+
+[node name="PauseMenu" parent="." instance=ExtResource("6_pause")]
+
+[node name="TutorialLabel" type="Label" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = -150.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 28
+text = "Use A/D or Arrow Keys to move the basket!"
+horizontal_alignment = 1
+vertical_alignment = 1

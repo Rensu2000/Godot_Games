@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bspike001"]
+
+[ext_resource type="Script" path="res://scripts/obstacle.gd" id="1_obstacle"]
+[ext_resource type="Texture2D" uid="uid://d25wjub45pv5m" path="res://assets/sprites/spike.png" id="2_spike"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_spike"]
+points = PackedVector2Array(-16, 0, 16, 0, 0, -32)
+
+[node name="Spike" type="Area2D" groups=["obstacles"]]
+z_index = 5
+collision_layer = 4
+script = ExtResource("1_obstacle")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("ConvexPolygonShape2D_spike")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_spike")
+offset = Vector2(0, -110)

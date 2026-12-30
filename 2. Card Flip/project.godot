@@ -1,0 +1,26 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="CARD FLIP"
+run/main_scene="res://scenes/main_menu.tscn"
+config/features=PackedStringArray("4.3")
+config/icon="res://assets/Sprites/Card_Back.png"
+
+[autoload]
+
+ModeManager="*res://scripts/mode_manager.gd"
+PowerUps="*res://scripts/power_ups.gd"
+DifficultyManager="*res://scripts/difficulty_manager.gd"
+
+[rendering]
+
+renderer/rendering_method.mobile="forward_plus"

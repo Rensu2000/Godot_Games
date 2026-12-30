@@ -1,0 +1,146 @@
+[gd_scene load_steps=9 format=3 uid="uid://cgame1scene"]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="PackedScene" uid="uid://cplayer1scene" path="res://scenes/player_trex.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://cspawner1scene" path="res://scenes/obstacle_spawner.tscn" id="3_spawner"]
+[ext_resource type="PackedScene" uid="uid://cpool1scene" path="res://scenes/pool.tscn" id="4_pool"]
+[ext_resource type="PackedScene" uid="uid://chud1scene" path="res://scenes/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" uid="uid://cpausemenu1scene" path="res://scenes/pause_menu.tscn" id="6_pause"]
+[ext_resource type="PackedScene" uid="uid://cgameover1scene" path="res://scenes/game_over.tscn" id="7_gameover"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(2000, 40)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_coin"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 360.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 400, 0)
+scale_min = 2.0
+scale_max = 4.0
+color = Color(1, 0.85, 0.3, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_speedlines"]
+particle_flag_disable_z = true
+direction = Vector3(-1, 0, 0)
+spread = 10.0
+initial_velocity_min = 400.0
+initial_velocity_max = 600.0
+angular_velocity_min = 0.0
+angular_velocity_max = 0.0
+gravity = Vector3(0, 0, 0)
+scale_min = 1.0
+scale_max = 3.0
+color = Color(1, 1, 1, 0.3)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_game")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.2, 0)
+motion_mirroring = Vector2(1280, 0)
+
+[node name="SkyRect" type="ColorRect" parent="ParallaxBackground/SkyLayer"]
+offset_left = -640.0
+offset_right = 1920.0
+offset_bottom = 720.0
+color = Color(0.53, 0.81, 0.92, 1)
+
+[node name="MountainLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.5, 0)
+motion_mirroring = Vector2(1280, 0)
+
+[node name="MountainRect" type="ColorRect" parent="ParallaxBackground/MountainLayer"]
+offset_left = -640.0
+offset_top = 400.0
+offset_right = 1920.0
+offset_bottom = 600.0
+color = Color(0.6, 0.45, 0.3, 1)
+
+[node name="GroundLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(1, 0)
+motion_mirroring = Vector2(1280, 0)
+
+[node name="GroundRect" type="ColorRect" parent="ParallaxBackground/GroundLayer"]
+offset_left = -640.0
+offset_top = 600.0
+offset_right = 1920.0
+offset_bottom = 720.0
+color = Color(0.76, 0.6, 0.42, 1)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(640, 620)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="PlayerTRex" parent="." instance=ExtResource("2_player")]
+position = Vector2(200, 600)
+
+[node name="ObstacleSpawner" parent="." instance=ExtResource("3_spawner")]
+
+[node name="Pool" parent="." instance=ExtResource("4_pool")]
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("6_pause")]
+visible = false
+
+[node name="GameOverScreen" parent="." instance=ExtResource("7_gameover")]
+visible = false
+
+[node name="DifficultyTimer" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[node name="SFXPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="CoinParticles" type="GPUParticles2D" parent="."]
+position = Vector2(200, 600)
+emitting = false
+amount = 8
+process_material = SubResource("ParticleProcessMaterial_coin")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.8
+
+[node name="SpeedLines" type="GPUParticles2D" parent="."]
+position = Vector2(640, 360)
+emitting = false
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_speedlines")
+lifetime = 1.0
+preprocess = 0.2
+
+[node name="TutorialLabel" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -300.0
+offset_top = 120.0
+offset_right = 300.0
+offset_bottom = 180.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+text = "Press SPACE or UP to jump!"
+horizontal_alignment = 1
+vertical_alignment = 1

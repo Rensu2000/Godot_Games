@@ -1,0 +1,103 @@
+[gd_scene load_steps=9 format=3 uid="uid://cs5jt8n4y7w3r"]
+
+[ext_resource type="Texture2D" uid="uid://boelxwcdtxskm" path="res://assets/sprites/court_background.png" id="1_court"]
+[ext_resource type="Texture2D" uid="uid://bsy4i54hhdptm" path="res://assets/sprites/player.png" id="2_player"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="3_player"]
+[ext_resource type="Script" path="res://scripts/level_manager.gd" id="4_level"]
+[ext_resource type="Script" path="res://scripts/game_manager.gd" id="5_game"]
+[ext_resource type="PackedScene" uid="uid://dvhn1w3pqm87f" path="res://scenes/level_complete.tscn" id="6_levelcomplete"]
+[ext_resource type="PackedScene" uid="uid://cqt37n8pm2agh" path="res://scenes/game_over.tscn" id="7_gameover"]
+[ext_resource type="PackedScene" uid="uid://cpausemenu123" path="res://scenes/pause_menu.tscn" id="8_pausemenu"]
+
+[node name="GameScene" type="Node2D"]
+
+[node name="Court" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+texture = ExtResource("1_court")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(288, 416)
+collision_mask = 2
+script = ExtResource("3_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_player")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Player"]
+polygon = PackedVector2Array(-30, -18, -30, -36, -15, -52, 14, -52, 30, -34, 30, -17, 32, -14, 24, -5, 15, 3, 24, 14, 28, 28, 25, 32, 17, 32, 16, 41, 16, 48, 11, 51, 6, 52, 4, 48, 3, 41, -4, 40, -3, 49, -6, 52, -13, 51, -14, 48, -16, 41, -17, 32, -26, 31, -26, 23, -24, 16, -15, 4, -22, 0, -24, -6, -31, -10)
+
+[node name="Taggers" type="Node2D" parent="."]
+
+[node name="LevelManager" type="Node" parent="."]
+script = ExtResource("4_level")
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("5_game")
+
+[node name="HUD" type="CanvasLayer" parent="GameManager"]
+
+[node name="LevelLabel" type="Label" parent="GameManager/HUD"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "Level: 1"
+
+[node name="LivesLabel" type="Label" parent="GameManager/HUD"]
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 200.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "Lives: 3"
+
+[node name="ScoreLabel" type="Label" parent="GameManager/HUD"]
+offset_left = 20.0
+offset_top = 100.0
+offset_right = 200.0
+offset_bottom = 140.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "Score: 0"
+
+[node name="TimerLabel" type="Label" parent="GameManager/HUD"]
+offset_left = 950.0
+offset_top = 20.0
+offset_right = 1130.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 0.5, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 28
+text = "Time: 60"
+horizontal_alignment = 2
+
+[node name="FlashOverlay" type="ColorRect" parent="GameManager"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1756.0
+offset_top = -284.0
+offset_right = 2908.0
+offset_bottom = 364.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 0)
+
+[node name="LevelCompleteScreen" parent="GameManager" instance=ExtResource("6_levelcomplete")]
+
+[node name="GameOverScreen" parent="GameManager" instance=ExtResource("7_gameover")]
+
+[node name="PauseMenu" parent="GameManager" instance=ExtResource("8_pausemenu")]

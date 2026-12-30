@@ -1,0 +1,98 @@
+[gd_scene load_steps=9 format=3 uid="uid://c2kx8n6p3qjw7"]
+
+[ext_resource type="Script" path="res://scenes/levels/biology/bio_level_2.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://7ucei6kjyw13" path="res://AssetsGame/Background/forest.jpg" id="2_bg"]
+[ext_resource type="FontFile" uid="uid://bekofon5qkvpf" path="res://AssetsGame/Icon/Chopsticks.ttf" id="3_font"]
+[ext_resource type="PackedScene" uid="uid://bs7e6kp3n2kmt" path="res://scenes/ui/level_hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" uid="uid://dpmq5n8xw3k6p" path="res://scenes/ui/pause_menu.tscn" id="5_pause"]
+[ext_resource type="PackedScene" uid="uid://c8wmqn5kd7p3a" path="res://scenes/ui/level_complete.tscn" id="6_complete"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(80, 40)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_time"]
+bg_color = Color(0.1, 0.15, 0.1, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4, 0.8, 0.3, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="BioLevel2" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(0.96, 1.08)
+texture = ExtResource("2_bg")
+
+[node name="Instructions" type="Label" parent="."]
+offset_left = 350.0
+offset_top = 75.0
+offset_right = 802.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(1, 1, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+text = "Use LEFT/RIGHT arrows to collect healthy items!"
+horizontal_alignment = 1
+
+[node name="Player" type="Area2D" parent="."]
+position = Vector2(576, 580)
+collision_layer = 1
+collision_mask = 2
+
+[node name="ColorRect" type="ColorRect" parent="Player"]
+offset_left = -40.0
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+color = Color(0.2, 0.6, 0.9, 1)
+
+[node name="Label" type="Label" parent="Player"]
+offset_left = -30.0
+offset_top = -15.0
+offset_right = 30.0
+offset_bottom = 15.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 18
+text = "YOU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="ItemsContainer" type="Node2D" parent="."]
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 1.2
+autostart = true
+
+[node name="TimeLabel" type="Label" parent="."]
+offset_left = 900.0
+offset_top = 75.0
+offset_right = 1100.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 28
+text = "Time: 60"
+horizontal_alignment = 1
+
+[node name="LevelHUD" parent="." instance=ExtResource("4_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_pause")]
+visible = false
+
+[node name="LevelComplete" parent="." instance=ExtResource("6_complete")]
+visible = false
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

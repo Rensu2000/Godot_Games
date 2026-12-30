@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://bpm7wyv5qy6pn"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player.png" id="2_sprite"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shielded.png" id="3_shielded"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 16.0
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_sprite")
+scale = Vector2(0.05, 0.05)
+
+[node name="ShieldVisual" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("3_shielded")
+scale = Vector2(0.05, 0.05)
+
+[node name="PickupArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea"]
+shape = SubResource("CircleShape2D_player")

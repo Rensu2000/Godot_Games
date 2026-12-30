@@ -1,0 +1,124 @@
+{
+    "levels": [
+        {
+            "word": "CAT",
+            "hint": "🐱 A furry pet that meows",
+            "picture": "🐱",
+            "category": "animals"
+        },
+        {
+            "word": "DOG",
+            "hint": "🐶 A loyal friend that barks",
+            "picture": "🐶",
+            "category": "animals"
+        },
+        {
+            "word": "SUN",
+            "hint": "☀️ Shines bright in the sky",
+            "picture": "☀️",
+            "category": "nature"
+        },
+        {
+            "word": "TREE",
+            "hint": "🌳 Tall plant with leaves",
+            "picture": "🌳",
+            "category": "nature"
+        },
+        {
+            "word": "FISH",
+            "hint": "🐟 Lives in water",
+            "picture": "🐟",
+            "category": "animals"
+        },
+        {
+            "word": "BIRD",
+            "hint": "🐦 Flies in the sky",
+            "picture": "🐦",
+            "category": "animals"
+        },
+        {
+            "word": "STAR",
+            "hint": "⭐ Twinkles at night",
+            "picture": "⭐",
+            "category": "nature"
+        },
+        {
+            "word": "MOON",
+            "hint": "🌙 Shines at night",
+            "picture": "🌙",
+            "category": "nature"
+        },
+        {
+            "word": "BOOK",
+            "hint": "📚 You read this",
+            "picture": "📚",
+            "category": "objects"
+        },
+        {
+            "word": "CAKE",
+            "hint": "🎂 Sweet birthday treat",
+            "picture": "🎂",
+            "category": "food"
+        },
+        {
+            "word": "HOUSE",
+            "hint": "🏠 Where you live",
+            "picture": "🏠",
+            "category": "objects"
+        },
+        {
+            "word": "APPLE",
+            "hint": "🍎 Red or green fruit",
+            "picture": "🍎",
+            "category": "food"
+        },
+        {
+            "word": "TIGER",
+            "hint": "🐯 Big striped cat",
+            "picture": "🐯",
+            "category": "animals"
+        },
+        {
+            "word": "ELEPHANT",
+            "hint": "🐘 Very large animal with trunk",
+            "picture": "🐘",
+            "category": "animals"
+        },
+        {
+            "word": "BUTTERFLY",
+            "hint": "🦋 Colorful flying insect",
+            "picture": "🦋",
+            "category": "animals"
+        },
+        {
+            "word": "FLOWER",
+            "hint": "🌸 Beautiful plant that blooms",
+            "picture": "🌸",
+            "category": "nature"
+        },
+        {
+            "word": "PIZZA",
+            "hint": "🍕 Yummy Italian food",
+            "picture": "🍕",
+            "category": "food"
+        },
+        {
+            "word": "ROBOT",
+            "hint": "🤖 Machine that can move",
+            "picture": "🤖",
+            "category": "objects"
+        },
+        {
+            "word": "ROCKET",
+            "hint": "🚀 Flies to space",
+            "picture": "🚀",
+            "category": "objects"
+        },
+        {
+            "word": "RAINBOW",
+            "hint": "🌈 Colorful arc in the sky",
+            "picture": "🌈",
+            "category": "nature"
+        }
+    ]
+}

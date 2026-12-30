@@ -1,0 +1,65 @@
+[gd_scene load_steps=7 format=3 uid="uid://c8sn8k6p9wqjw"]
+
+[ext_resource type="Script" path="res://scenes/levels/astronomy/astro_level_3.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://boodmd4k622hq" path="res://AssetsGame/Background/9735877.jpg" id="2_bg"]
+[ext_resource type="FontFile" uid="uid://bekofon5qkvpf" path="res://AssetsGame/Icon/Chopsticks.ttf" id="3_font"]
+[ext_resource type="PackedScene" uid="uid://bs7e6kp3n2kmt" path="res://scenes/ui/level_hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" uid="uid://dpmq5n8xw3k6p" path="res://scenes/ui/pause_menu.tscn" id="5_pause"]
+[ext_resource type="PackedScene" uid="uid://c8wmqn5kd7p3a" path="res://scenes/ui/level_complete.tscn" id="6_complete"]
+
+[node name="AstroLevel3" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(576.5, 324)
+scale = Vector2(0.384333, 0.324)
+texture = ExtResource("2_bg")
+
+[node name="ConstellationLabel" type="Label" parent="."]
+offset_left = 350.0
+offset_top = 70.0
+offset_right = 802.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 36
+text = "Connect: Big Dipper"
+horizontal_alignment = 1
+
+[node name="InstructionLabel" type="Label" parent="."]
+offset_left = 300.0
+offset_top = 550.0
+offset_right = 852.0
+offset_bottom = 590.0
+theme_override_colors/font_color = Color(0.8, 0.9, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 22
+text = "Click a star to start connecting"
+horizontal_alignment = 1
+
+[node name="ProgressLabel" type="Label" parent="."]
+offset_left = 400.0
+offset_top = 600.0
+offset_right = 752.0
+offset_bottom = 640.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.7, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+text = "Constellation 1 of 2"
+horizontal_alignment = 1
+
+[node name="LinesContainer" type="Node2D" parent="."]
+
+[node name="StarsContainer" type="Node2D" parent="."]
+
+[node name="LevelHUD" parent="." instance=ExtResource("4_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_pause")]
+visible = false
+
+[node name="LevelComplete" parent="." instance=ExtResource("6_complete")]
+visible = false

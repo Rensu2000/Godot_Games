@@ -1,0 +1,163 @@
+[gd_scene load_steps=7 format=3 uid="uid://d3lpk8n6p9qjw"]
+
+[ext_resource type="Script" path="res://scenes/levels/biology/bio_level_3.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://7ucei6kjyw13" path="res://AssetsGame/Background/forest.jpg" id="2_bg"]
+[ext_resource type="FontFile" uid="uid://bekofon5qkvpf" path="res://AssetsGame/Icon/Chopsticks.ttf" id="3_font"]
+[ext_resource type="PackedScene" uid="uid://bs7e6kp3n2kmt" path="res://scenes/ui/level_hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" uid="uid://dpmq5n8xw3k6p" path="res://scenes/ui/pause_menu.tscn" id="5_pause"]
+[ext_resource type="PackedScene" uid="uid://c8wmqn5kd7p3a" path="res://scenes/ui/level_complete.tscn" id="6_complete"]
+
+[node name="BioLevel3" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(0.96, 1.08)
+texture = ExtResource("2_bg")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 350.0
+offset_top = 70.0
+offset_right = 802.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(1, 1, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 32
+text = "Slide the tiles to solve the puzzle!"
+horizontal_alignment = 1
+
+[node name="TilesContainer" type="Node2D" parent="."]
+
+[node name="TargetPanel" type="Panel" parent="."]
+offset_left = 780.0
+offset_top = 150.0
+offset_right = 1050.0
+offset_bottom = 420.0
+
+[node name="TargetLabel" type="Label" parent="TargetPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_top = 10.0
+offset_right = 60.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.2, 0.6, 0.3, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 22
+text = "Target Order:"
+horizontal_alignment = 1
+
+[node name="TargetGrid" type="GridContainer" parent="TargetPanel"]
+layout_mode = 1
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 240.0
+offset_bottom = 260.0
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 5
+columns = 3
+
+[node name="T1" type="Label" parent="TargetPanel/TargetGrid"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "CELL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T2" type="Label" parent="TargetPanel/TargetGrid"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "DNA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T3" type="Label" parent="TargetPanel/TargetGrid"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "LEAF"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T4" type="Label" parent="TargetPanel/TargetGrid"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "HEART"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T5" type="Label" parent="TargetPanel/TargetGrid"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "BRAIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T6" type="Label" parent="TargetPanel/TargetGrid"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "BONE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T7" type="Label" parent="TargetPanel/TargetGrid"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "EYE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T8" type="Label" parent="TargetPanel/TargetGrid"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "LUNG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T9" type="Label" parent="TargetPanel/TargetGrid"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_font_sizes/font_size = 12
+text = "(empty)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MoveLabel" type="Label" parent="."]
+offset_left = 350.0
+offset_top = 600.0
+offset_right = 802.0
+offset_bottom = 640.0
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 28
+text = "Moves: 0"
+horizontal_alignment = 1
+
+[node name="LevelHUD" parent="." instance=ExtResource("4_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_pause")]
+visible = false
+
+[node name="LevelComplete" parent="." instance=ExtResource("6_complete")]
+visible = false
